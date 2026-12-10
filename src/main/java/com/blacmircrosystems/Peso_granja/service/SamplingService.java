@@ -29,7 +29,7 @@ private final SamplingMapper samplingMapper;
     public List<SamplingResponse> getAll(){
         return samplingRepository.findAllByOrderByCreatedDateDesc().stream().map(samplingMapper::toResponse).toList();
     }
-    //Listar por caseta
+    //Listar por parvada-caseta
     @Transactional
     public List<SamplingListResponse> getByFlockHouseId(Long id){
         return samplingRepository.findByFlockHouseId(id).stream().map(samplingMapper::toResponseList).toList();

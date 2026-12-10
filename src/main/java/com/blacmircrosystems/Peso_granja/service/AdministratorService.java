@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,6 +30,7 @@ private final UserAccountRepository userAccountRepository;
 private final RoleRepository roleRepository;
 private final AdministratorMapper mapper;
 private final PasswordEncoder passwordEncoder;
+private final EmailService emailService;
 
     @Transactional
     public AdministratorResponse create (AdministratorRequest request){
@@ -50,10 +52,14 @@ private final PasswordEncoder passwordEncoder;
         account.setRole(adminRole);
         account.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         account.setEnabled(true);
+        account.setMustChangePassword(true);
+        account.setTemporaryPasswordExpiresAt(LocalDateTime.now().plusHours(24));
+
         UserAccount userAccount= userAccountRepository.save(account);
         Administrator administrator = mapper.toEntity(request);
         administrator.setUserAccount(userAccount);
         Administrator administrator1 = administratorRepository.save(administrator);
+        emailService.sendCredentials(administrator.getEmail(), userAccount.getUsername(), request.getPassword());
         return mapper.toResponse(administrator1);
     }
     @Transactional

@@ -39,3 +39,4 @@ public class Flock {
     @JoinColumn (name = "farm_id")
     private Farm farm;
 }
+

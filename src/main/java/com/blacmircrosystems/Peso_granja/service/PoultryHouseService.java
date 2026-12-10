@@ -77,4 +77,8 @@ public class    PoultryHouseService {
     private Farm finByIdFarm(Long id){
         return farmRepository.findById(id).orElseThrow(()-> new RuntimeException("No existe una granja con el id"+ id));
     }
+    public List<PoultryHouseResponse> getPoultryHouseAvaliables(Long idFarma, Long idFlock){
+        List<PoultryHouse> list = poultryHouseRepository.findAvailableForFlock(idFarma,idFlock);
+        return list.stream().map(poultryHouseMapper::toResponse).toList();
+    }
 }

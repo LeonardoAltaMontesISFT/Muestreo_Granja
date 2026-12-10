@@ -1,7 +1,9 @@
 package com.blacmircrosystems.Peso_granja.controller;
 
 import com.blacmircrosystems.Peso_granja.dto.request.FlockRequest;
+import com.blacmircrosystems.Peso_granja.dto.response.FlockGeneralResponse;
 import com.blacmircrosystems.Peso_granja.dto.response.FlockResponse;
+import com.blacmircrosystems.Peso_granja.dto.response.FlockStatusResponse;
 import com.blacmircrosystems.Peso_granja.entity.Flock;
 import com.blacmircrosystems.Peso_granja.service.FlockService;
 import lombok.RequiredArgsConstructor;
@@ -45,4 +47,13 @@ public class FlockController {
         FlockResponse change = service.update(request,id);
         return ResponseEntity.ok(change);
     }
+    @GetMapping("/granja/ultimo/{idFarm}")
+    public ResponseEntity<FlockGeneralResponse> getGeneral(@PathVariable Long idFarm){
+        return ResponseEntity.ok(service.getInformationUltimateByFlock(idFarm));
+    }
+    @GetMapping("/estado/ultima/{idFarm}")
+    public ResponseEntity<FlockStatusResponse> getUltimateStatus(@PathVariable Long idFarm){
+        return ResponseEntity.ok(service.getStatusUltiate(idFarm));
+    }
+
 }

@@ -1,12 +1,14 @@
 package com.blacmircrosystems.Peso_granja.controller;
 
 import com.blacmircrosystems.Peso_granja.dto.request.VeterinarianRequest;
+import com.blacmircrosystems.Peso_granja.dto.response.FarmManagerResponse;
 import com.blacmircrosystems.Peso_granja.dto.response.VeterinarianResponse;
 import com.blacmircrosystems.Peso_granja.entity.Veterinarian;
 import com.blacmircrosystems.Peso_granja.service.VeterinarianService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,5 +32,9 @@ public class VeterinarianController {
     public ResponseEntity<Void> delete(@PathVariable Long id){
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/me")
+    public ResponseEntity<VeterinarianResponse> getMe(Authentication authentication){
+        return ResponseEntity.ok(service.getMe(authentication.getName()));
     }
 }

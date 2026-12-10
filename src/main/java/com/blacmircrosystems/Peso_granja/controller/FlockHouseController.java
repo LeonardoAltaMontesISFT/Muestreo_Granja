@@ -2,6 +2,7 @@ package com.blacmircrosystems.Peso_granja.controller;
 
 import com.blacmircrosystems.Peso_granja.dto.request.FlockHouseRequest;
 import com.blacmircrosystems.Peso_granja.dto.response.FlockHouseResponse;
+import com.blacmircrosystems.Peso_granja.dto.response.FlockHouseVerifResponse;
 import com.blacmircrosystems.Peso_granja.entity.FlockHouse;
 import com.blacmircrosystems.Peso_granja.service.FlockHouseService;
 import lombok.RequiredArgsConstructor;
@@ -34,11 +35,18 @@ public class FlockHouseController {
     public ResponseEntity<List<FlockHouseResponse>> getByFlock(@PathVariable Long id){
         return ResponseEntity.ok(service.getAllByFlock(id));
     }
+    @GetMapping("/parvada/{id}")
+    public ResponseEntity<List<FlockHouseVerifResponse>> getByFlock1(@PathVariable Long id){
+        return ResponseEntity.ok(service.getAllByFlock1(id));
+    }
 
     //Buscar por id
     @GetMapping("/{id}")
     public ResponseEntity<FlockHouseResponse> getById(@PathVariable Long id){
         return ResponseEntity.ok(service.getById(id));
     }
-
+    @GetMapping("/{idPoltry}/flock/{idFlock}")
+    public ResponseEntity<FlockHouseVerifResponse> getVerif(@PathVariable Long idPoltry, @PathVariable Long idFlock){
+        return ResponseEntity.ok(service.getVerif(idPoltry,idFlock));
+    }
 }

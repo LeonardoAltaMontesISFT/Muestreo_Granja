@@ -2,6 +2,7 @@ package com.blacmircrosystems.Peso_granja.service;
 
 import com.blacmircrosystems.Peso_granja.dto.request.FlockHouseRequest;
 import com.blacmircrosystems.Peso_granja.dto.response.FlockHouseResponse;
+import com.blacmircrosystems.Peso_granja.dto.response.FlockHouseVerifResponse;
 import com.blacmircrosystems.Peso_granja.entity.Farm;
 import com.blacmircrosystems.Peso_granja.entity.Flock;
 import com.blacmircrosystems.Peso_granja.entity.FlockHouse;
@@ -17,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -58,12 +60,35 @@ public class FlockHouseService {
 
     public List<FlockHouseResponse> getAllByFlock(Long idFlock){
         Flock flock= flockById(idFlock);
-        List<FlockHouse> list = repository.findByFlockId(idFlock);
+        List<FlockHouse> list = repository.findByFlockId(flock.getId());
         return list.stream().map(mapper::toResponse).toList();
 
     }
-    //Update pendiente los parametros y delete no permitido
+    public List<FlockHouseVerifResponse> getAllByFlock1(Long idFlock){
+        Flock flock= flockById(idFlock);
+        List<FlockHouse> list = repository.findByFlockId(flock.getId());
 
+        return list.stream().map(mapper::toVerif).toList();
+
+    }
+    //Update pendiente los parametros y delete no permitido
+    public FlockHouseVerifResponse getVerif(Long idPoultryHouse,Long idFlock){
+        Optional<FlockHouse> flockHouse = repository.findByFlock_IdAndPoultryHouse_Id(idFlock,idPoultryHouse);
+        FlockHouse flockHouse1;
+        if ((flockHouse.isPresent())){
+            flockHouse1 = flockHouse.get();
+        }else {
+            return null;
+        }
+        FlockHouseVerifResponse response = new FlockHouseVerifResponse();
+        response.setId(flockHouse1.getId());
+        response.setCodeFlock(flockHouse1.getFlock().getCode());
+        response.setIdFlock(flockHouse1.getFlock().getId());
+        response.setIdPoultryHouse(flockHouse1.getPoultryHouse().getId());
+        response.setNumberPoultryHose(flockHouse1.getPoultryHouse().getNumberPoultry());
+        response.setStatus(flockHouse1.getStatus());
+        return response;
+    }
     private Flock flockById(Long id){
         return flockRepository.findById(id).orElseThrow(()-> new RuntimeException("Parvada no encontrada"));
     }

@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Table(name = "user_account")
 public class   UserAccount {
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,7 +29,10 @@ public class   UserAccount {
     @CreationTimestamp()
     @Column(updatable = false,nullable = false)
     private LocalDateTime createdAt;
-
+    @Column(nullable = false)
+    private Boolean mustChangePassword = false;
+    @Column
+    private LocalDateTime temporaryPasswordExpiresAt;
     @Enumerated(EnumType.STRING)
     @ManyToOne(fetch = FetchType.LAZY,optional = false)
     @JoinColumn(name = "role_id",nullable = false)

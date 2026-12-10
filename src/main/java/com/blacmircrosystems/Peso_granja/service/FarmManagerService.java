@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,6 +27,7 @@ public class FarmManagerService {
     private final FarmManagerMapper mapper;
     private final PasswordEncoder encoder;
     private  final VeterinarianRepository veterinarianRepository;
+    private  final EmailService emailService;
     @Transactional
     public FarmManagerResponse create(FarmManagerRequest request){
             if(userAccountRepository.existsByUsername(request.getUserName())){
@@ -44,6 +46,8 @@ public class FarmManagerService {
         account.setUsername(request.getUserName());
         account.setPasswordHash(encoder.encode(request.getPassword()));
         account.setEnabled(true);
+        account.setMustChangePassword(true);
+        account.setTemporaryPasswordExpiresAt(LocalDateTime.now().plusHours(24));
         account.setRole(farmManagerRole);
         UserAccount userAccount= userAccountRepository.save(account);
         FarmManager manager= mapper.toEntity(request);
@@ -60,6 +64,7 @@ public class FarmManagerService {
             manager.setVeterinarian(veterinarian);
         }
         FarmManager farmManager = repository.save(manager);
+        emailService.sendCredentials(farmManager.getEmail(), userAccount.getUsername(), request.getPassword());
         return mapper.toResponse(farmManager);
 
     }
@@ -83,5 +88,14 @@ public class FarmManagerService {
     public FarmManagerResponse getMe(String name){
             FarmManager farmManager = repository.findByUserAccountUsername(name);
             return mapper.toResponse(farmManager);
+    }
+    public List<FarmManagerResponse> getByVeterinarian(Long idVeterinarian){
+        Veterinarian veterinarian = veterinarianRepository
+                .findById(idVeterinarian)
+                .orElseThrow(() ->
+                        new RuntimeException("Veterinario no encontrado")
+                );
+        List<FarmManager> list = repository.findByVeterinarianId(veterinarian.getId());
+        return list.stream().map(mapper::toResponse).toList();
     }
 }

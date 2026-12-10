@@ -12,8 +12,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class SamplingRequest {
-    private Long flockHouseId;
+        private Long flockHouseId;
         private int ageBirds;
-    private Sex sex;
-    private Zone zone;
+        private Sex sex;
+        private Zone zone;
 }

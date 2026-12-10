@@ -52,6 +52,10 @@ public class PoultryHouseController {
     public ResponseEntity<List<PoultryHouseResponse>> getIdFarm(@PathVariable Long idFarm){
         return ResponseEntity.ok(poultryHouseService.getByFarm(idFarm));
     }
+    @GetMapping("/granja/{idFarm}/parvada/{idFlock}")
+    public ResponseEntity<List<PoultryHouseResponse>> getAvaliable(@PathVariable Long idFarm,@PathVariable Long idFlock){
+        return ResponseEntity.ok(poultryHouseService.getPoultryHouseAvaliables(idFarm,idFlock));
+    }
 
 
 }

@@ -1,7 +1,9 @@
 package com.blacmircrosystems.Peso_granja.service;
 
 import com.blacmircrosystems.Peso_granja.dto.request.VeterinarianRequest;
+import com.blacmircrosystems.Peso_granja.dto.response.FarmManagerResponse;
 import com.blacmircrosystems.Peso_granja.dto.response.VeterinarianResponse;
+import com.blacmircrosystems.Peso_granja.entity.FarmManager;
 import com.blacmircrosystems.Peso_granja.entity.Role;
 import com.blacmircrosystems.Peso_granja.entity.UserAccount;
 import com.blacmircrosystems.Peso_granja.entity.Veterinarian;
@@ -66,6 +68,11 @@ public class VeterinarianService {
     private Veterinarian finByIdVeterinarian(Long id){
         Veterinarian veterinarian = repository.findById(id).orElseThrow(()-> new RuntimeException("Veterinario no encontrado"));
         return veterinarian;
+    }
+    public VeterinarianResponse getMe(String name){
+
+        Veterinarian veterinarian= repository.findByUserAccountUsername(name);
+        return mapper.toResponse(veterinarian);
     }
     //Metodo put por especificar necesitamos definir como en administrador puros datos de contacto
 }

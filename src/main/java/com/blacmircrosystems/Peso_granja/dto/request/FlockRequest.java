@@ -13,6 +13,5 @@ import lombok.Setter;
 @Setter
 public class FlockRequest {
     private String code;
-    private FlockStatus status;
     private Long farmId;
 }

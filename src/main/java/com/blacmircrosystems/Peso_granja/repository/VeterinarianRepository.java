@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface VeterinarianRepository extends JpaRepository<Veterinarian,Long> {
     Optional<Veterinarian> findByUserAccountId(Long userId);
+     Veterinarian findByUserAccountUsername(String name);
 }

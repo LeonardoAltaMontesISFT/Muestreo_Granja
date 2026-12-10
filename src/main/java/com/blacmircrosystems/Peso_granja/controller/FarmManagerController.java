@@ -39,5 +39,10 @@ public class FarmManagerController {
     public ResponseEntity<FarmManagerResponse> getMe(Authentication authentication){
         return ResponseEntity.ok(service.getMe(authentication.getName()));
     }
+    @GetMapping("/veterinario/{idVeterinarian}")
+    public ResponseEntity<List<FarmManagerResponse>> getAllByVeterinarian(@PathVariable Long idVeterinarian){
+        List<FarmManagerResponse> list= service.getByVeterinarian(idVeterinarian);
+        return ResponseEntity.ok(list);
+    }
 
 }

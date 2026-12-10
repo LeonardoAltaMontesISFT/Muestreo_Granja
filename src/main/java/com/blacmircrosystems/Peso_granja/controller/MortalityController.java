@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -42,6 +43,17 @@ public class MortalityController {
     ResponseEntity<MortalityResponse> update(@PathVariable Long id, @RequestBody MortalityRequest request){
         MortalityResponse response = mortalityService.update(id,request);
         return ResponseEntity.ok(response);
+    }
+    @GetMapping("/lista/{flockId}/{start}/hoy/{end}")
+    public ResponseEntity<List<MortalityResponse>> getMortalityToday(@PathVariable Long flockId,
+                                                                     @PathVariable LocalDateTime start, @PathVariable LocalDateTime end){
+    List<MortalityResponse> list = mortalityService.getMortalityToday(flockId, start, end);
+        return ResponseEntity.ok(list);
+    }
+    @GetMapping("/pendientes/{flockId}")
+    public ResponseEntity<List<String>> getFlockHousesMortalityPending(@PathVariable Long flockId){
+        List<String> list= mortalityService.getPendingHouses(flockId);
+        return  ResponseEntity.ok(list);
     }
 
 
